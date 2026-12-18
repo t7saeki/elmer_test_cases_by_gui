@@ -1,0 +1,165 @@
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "."
+  Include Path ""
+  Results Directory ""
+$x = -3 3 6 14 17 20 24 27 30 34
+$x = (5+x)*0.127
+End
+
+Simulation
+  Max Output Level = 5
+  Coordinate System = Cartesian
+  Coordinate Mapping(3) = 1 2 3
+  Simulation Type = Steady state
+  Steady State Max Iterations = 500
+  Output Intervals(1) = 1
+  Solver Input File = case.sif
+  Post File = case.vtu
+Restart File = "channel.dat"
+  Restart Position = 0
+
+$ x = -3 3 6 14 17 20 24 27 30 34; x = (5+x)*0.127
+$ n = (0:9)*4
+$ y(n)=x; y(n+2)=x; y(n+1)=0; y(n+3)=1
+End
+
+Constants
+  Gravity(4) = 0 -1 0 9.82
+  Stefan Boltzmann = 5.670374419e-08
+  Permittivity of Vacuum = 8.85418781e-12
+  Permeability of Vacuum = 1.25663706e-6
+  Boltzmann Constant = 1.380649e-23
+  Unit Charge = 1.6021766e-19
+End
+
+Body 1
+  Target Bodies(1) = 1
+  Name = "Body Property 1"
+  Equation = 1
+  Material = 1
+End
+
+Solver 4
+  Equation = Distance
+  Distance Pseudo dt = 0.01
+  Procedure = "DistanceSolve" "DistanceSolver1"
+  Variable = "Wall Distance"
+  Exec Solver = Before Simulation
+  Stabilize = True
+  Optimize Bandwidth = True
+  Steady State Convergence Tolerance = 1.0e-4
+  Nonlinear System Convergence Tolerance = 1.0e-5
+  Nonlinear System Max Iterations = 200
+  Nonlinear System Relaxation Factor = 1
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  Linear System Max Iterations = 500
+  Linear System Convergence Tolerance = 1.0e-8
+  Linear System Preconditioning = ILU0
+  Linear System Abort Not Converged = False
+End
+
+Solver 1
+  Equation = SaveLine
+  Procedure = "SaveData" "SaveLine"
+  Polyline Coordinates(20,2) = $y
+  Filename = curve.dat
+  Exec Solver = After Simulation
+  Stabilize = True
+  Optimize Bandwidth = True
+  Steady State Convergence Tolerance = 1.0e-5
+  Nonlinear System Convergence Tolerance = 1.0e-7
+  Nonlinear System Max Iterations = 20
+  Nonlinear System Newton After Iterations = 3
+  Nonlinear System Newton After Tolerance = 1.0e-3
+  Nonlinear System Relaxation Factor = 1
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStab
+  Linear System Max Iterations = 500
+  Linear System Convergence Tolerance = 1.0e-10
+  BiCGstabl polynomial degree = 2
+  Linear System Preconditioning = ILU0
+  Linear System ILUT Tolerance = 1.0e-3
+  Linear System Abort Not Converged = False
+  Linear System Residual Output = 10
+  Linear System Precondition Recompute = 1
+End
+
+Solver 2
+  Equation = SST K-Omega
+  Variable = ko[Kinetic Energy:1 Kinetic Dissipation:1]
+  Procedure = "SSTKOmega" "SSTKOmega"
+  Exec Solver = Always
+  Stabilize = True
+  Optimize Bandwidth = True
+  Steady State Convergence Tolerance = 1.0e-4
+  Nonlinear System Convergence Tolerance = 1.0e-5
+  Nonlinear System Max Iterations = 5
+  Nonlinear System Newton After Iterations = 20
+  Nonlinear System Newton After Tolerance = 1.0e-3
+  Nonlinear System Relaxation Factor = 0.75
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  Linear System Max Iterations = 500
+  Linear System Convergence Tolerance = 1.0e-8
+  Linear System Preconditioning = ILU0
+  Linear System Abort Not Converged = False
+End
+
+Solver 3
+  Equation = Navier-Stokes
+Reference Norm = Real 9.99302486
+  Reference Norm Tolerance = Real 1e-3
+  Procedure = "FlowSolve" "FlowSolver"
+  Variable = Flow Solution[Velocity:2 Pressure:1]
+  Exec Solver = Always
+  Stabilize = True
+  Optimize Bandwidth = False
+  Steady State Convergence Tolerance = 1.0e-4
+  Nonlinear System Convergence Tolerance = 1.0e-5
+  Nonlinear System Max Iterations = 1
+  Nonlinear System Newton After Iterations = 10
+  Nonlinear System Newton After Tolerance = 1.0e-3
+  Nonlinear System Relaxation Factor = 0.75
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  Linear System Max Iterations = 500
+  Linear System Convergence Tolerance = 1.0e-8
+  Linear System Preconditioning = ILU0
+  Linear System Abort Not Converged = False
+End
+
+Equation 1
+  Name = "Equation 1"
+  Active Solvers(4) = 4 1 2 3
+End
+
+Material 1
+  Name = "Material 1"
+  Viscosity = $25*0.127/2
+  Viscosity Model = SST K-Omega
+  Density = 10000
+End
+
+Boundary Condition 1
+  Target Boundaries(1) = 1 
+  Name = "BoundaryCondition 1"
+  Kinetic Dissipation = Equals Kinetic Dissipation
+  Velocity 1 = Equals Velocity 1
+  Kinetic Energy = Equals Kinetic Energy
+End
+
+Boundary Condition 2
+  Target Boundaries(1) = 2 
+  Name = "BoundaryCondition 2"
+  Pressure 1 = 0
+  Velocity 2 = 0
+  Pressure 2 = 0
+End
+
+Boundary Condition 3
+  Target Boundaries(2) = 3 4 
+  Name = "BoundaryCondition 3"
+  Noslip wall BC = True
+End
