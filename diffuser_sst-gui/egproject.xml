@@ -3973,7 +3973,7 @@ $ y(n)=x; y(n+2)=x; y(n+1)=0; y(n+3)=1</text>
          </widget>
          <widget type="Edit">
             <key>/SST K-Omega/Solver/Procedure/5</key>
-            <value>"SSTKOmega" "SSTKOmega"</value>
+            <value>"SSTKomega" "SSTKOmega"</value>
          </widget>
          <widget type="Edit">
             <key>/Heat Equation/Solver/Procedure/5</key>
@@ -4395,7 +4395,7 @@ $ y(n)=x; y(n+2)=x; y(n+1)=0; y(n+3)=1</text>
          </widget>
          <widget type="Edit">
             <key>/SST K-Omega/Solver/Procedure/7</key>
-            <value>"SSTKOmega" "SSTKOmega"</value>
+            <value>"SSTKomega" "SSTKOmega"</value>
          </widget>
          <widget type="CheckBox">
             <key>/SaveLine/Solver/File Append/7</key>
@@ -5209,7 +5209,7 @@ $ y(n)=x; y(n+2)=x; y(n+1)=0; y(n+3)=1</text>
          </widget>
          <widget type="Edit">
             <key>/SST K-Omega/Solver/Procedure/8</key>
-            <value>"SSTKOmega" "SSTKOmega"</value>
+            <value>"SSTKomega" "SSTKOmega"</value>
          </widget>
          <widget type="Edit">
             <key>/Linear elasticity/Solver/Exported Variable 2/8</key>
@@ -5975,7 +5975,7 @@ $ y(n)=x; y(n+2)=x; y(n+1)=0; y(n+3)=1</text>
          </widget>
          <widget type="Edit">
             <key>/SST K-Omega/Solver/Procedure/9</key>
-            <value>"SSTKOmega" "SSTKOmega"</value>
+            <value>"SSTKomega" "SSTKOmega"</value>
          </widget>
          <widget type="CheckBox">
             <key>/Result Output/Solver/Save Boundaries Only/9</key>

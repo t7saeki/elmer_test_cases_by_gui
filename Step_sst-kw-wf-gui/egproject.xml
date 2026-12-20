@@ -3786,7 +3786,7 @@ $n=size(w)[1]</text>
          </widget>
          <widget type="Edit">
             <key>/SST K-Omega/Solver/Procedure/5</key>
-            <value>"SSTKOmega" "SSTKOmega"</value>
+            <value>"SSTKomega" "SSTKOmega"</value>
          </widget>
          <widget type="Edit">
             <key>/Linear elasticity/Solver/Model Lumping Filename/5</key>
@@ -4256,7 +4256,7 @@ $n=size(w)[1]</text>
          </widget>
          <widget type="Edit">
             <key>/SST K-Omega/Solver/Procedure/7</key>
-            <value>"SSTKOmega" "SSTKOmega"</value>
+            <value>"SSTKomega" "SSTKOmega"</value>
          </widget>
          <widget type="Edit">
             <key>/Heat Equation/Solver/View Factors Geometry Tolerance/7</key>
@@ -4864,7 +4864,7 @@ $n=size(w)[1]</text>
          </widget>
          <widget type="Edit">
             <key>/SST K-Omega/Solver/Procedure/8</key>
-            <value>"SSTKOmega" "SSTKOmega"</value>
+            <value>"SSTKomega" "SSTKOmega"</value>
          </widget>
          <widget type="TextEdit">
             <key>/Navier-Stokes/Solver/Free text/8</key>
